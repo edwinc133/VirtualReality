@@ -11,18 +11,17 @@
 */
 
 let maze = [
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
-  "----------------------",
+  "xxxxxxxxxxxxx--xxxxxxxxxxxxx",
+  "x--------------------------x",
+  "x-xxxxxxxxx-x--x-xxxxxxxxx-x",
+  "x-----------x--x---------x-x",
+
+
+
+  "x-xxxxxxxxxxxxxxxxxxxxxxxx-x",
+  
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
 ];
 
 /* Challenge 2
@@ -31,9 +30,16 @@ let maze = [
 
 let scene;
 
-window.addEventListener("DOMContentLoaded",function() {
+window.addEventListener("DOMContentLoaded",function(){
   scene = document.querySelector("a-scene");
   for(let r = 0; r < maze.length; r++){
+        let row = maze[r];
+    let cols = row.split("");
+    for(let c = 0; c < cols.length; c++){
+      if(cols[c] == "x"){
+        new Block(c,1,r)
+      }
+}
     /* Challenge 3
       Choose a technique to traverse the each character in the string.
     */ 
@@ -41,6 +47,6 @@ window.addEventListener("DOMContentLoaded",function() {
        Make an appropriate decision based on the characters you chose to enter 
        in the maze.  Create an instance of the corresponding object.
     */
-  }
+}
 
 })
